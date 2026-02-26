@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY pyproject.toml .
+COPY uv.lock .
+
+RUN pip install uv \
+    && uv pip install --system .
+
+COPY consumer/consumer.py .
+
+CMD ["python", "consumer.py"]
